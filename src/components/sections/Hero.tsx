@@ -1,141 +1,117 @@
-import Container from "../ui/Container";
-import Button from "../ui/Button";
+import { ArrowRight, Download } from "lucide-react";
+import ProfileCard from "../hero/ProfileCard";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-zinc-950 pt-20">
-      {/* Background Glow */}
-      <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-indigo-600/20 blur-[140px]" />
-
-      <div className="absolute right-0 top-20 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[140px]" />
-
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_60%)]" />
-
-      <Container className="relative z-10">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
-          {/* Left */}
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/10 px-4 py-2 text-sm text-green-400">
-              <span className="h-2 w-2 rounded-full bg-green-400" />
-              Available for Freelance & Full-Time
-            </div>
-
-       <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-  Hi, I'm Junaid
-  <br />
-  <span className="bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-    React & Laravel
-Developer
-  </span>
-  <br />
- 
-Crafting premium web experiences
-for businesses worldwide.
-</h1>
-        <p className="mt-8 max-w-xl text-lg leading-8 text-zinc-400">
-  I design and develop fast, scalable, and accessible web applications
-  using React, TypeScript, Laravel, and Tailwind CSS—turning ideas into
-  polished digital products with clean code and exceptional user
-  experiences.
-</p>
-<div className="mt-10 flex flex-wrap gap-4">
-  <Button variant="primary">
-    View Projects
-  </Button>
-
- <Button variant="secondary">
-  Contact Me
-</Button>
-</div>
-
-<div className="mt-10 flex flex-wrap gap-3">
-  {["React", "TypeScript", "Laravel", "Tailwind CSS"].map((tech) => (
-    <span
-      key={tech}
-      className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur"
+    <section
+      id="home"
+      className="home-section-hero relative overflow-hidden pt-32 pb-16 noise sm:pt-36 lg:pt-40 lg:pb-24"
     >
-      {tech}
-    </span>
-  ))}
-</div>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="lg:col-span-6 text-center lg:text-left">
+            <motion.a
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#061b17]/65 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-brand-400"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500" />
+              </span>
+              Available for Full-Time &amp; Contract Work
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </motion.a>
 
-</div> {/* ← Left column ends here */}
-{/* Right */}
-<div className="relative">
-  {/* Glow */}
-  <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-indigo-500/20 via-cyan-500/20 to-blue-500/20 blur-2xl" />
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-[4.1rem]"
+            >
+              Your next secure web app starts in the <span className="mark-lime">codebase</span>.
+            </motion.h1>
 
-  {/* Card */}
-  <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/80 shadow-2xl backdrop-blur-xl">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              className="mx-auto mt-5 max-w-xl text-base font-medium leading-relaxed text-slate-200 sm:text-lg lg:mx-0"
+            >
+              Full-stack engineer crafting high-performance React and Laravel architectures. I build secure solutions with built-in OWASP compliance, zero vulnerabilities, and clean design systems.
+            </motion.p>
 
-    {/* Terminal Header */}
-    <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
-      <span className="h-3 w-3 rounded-full bg-red-500"></span>
-      <span className="h-3 w-3 rounded-full bg-yellow-500"></span>
-      <span className="h-3 w-3 rounded-full bg-green-500"></span>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+              className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pb-6"
+            >
+              <motion.a
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                href="#projects"
+                className="group inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-extrabold px-7 py-3.5 rounded-full shadow-xl shadow-brand-500/20 hover:shadow-2xl hover:shadow-brand-500/30 transition-colors duration-150 w-full sm:w-auto"
+              >
+                View Projects
+                <ArrowRight size={16} className="rf-arrow-action" />
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                href="/resume.pdf"
+                download
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-bold text-white shadow-sm backdrop-blur-sm transition-colors duration-150 hover:border-white/40 hover:bg-white/20 sm:w-auto"
+              >
+                <Download size={16} />
+                Download Resume
+              </motion.a>
+            </motion.div>
 
-      <span className="ml-4 text-sm text-zinc-400">
-        developer.ts
-      </span>
-    </div>
+            <motion.ul
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-slate-200 lg:justify-start"
+            >
+              <li className="flex items-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#39ad31" strokeWidth="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                SQL Injection Protection
+              </li>
+              <li className="flex items-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#39ad31" strokeWidth="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                OWASP Top 10 Audit Free
+              </li>
+              <li className="flex items-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#39ad31" strokeWidth="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                React 19 &amp; Tailwind v4 Ready
+              </li>
+            </motion.ul>
+          </div>
 
-    {/* Code */}
-    <div className="p-6 font-mono text-sm leading-8">
-
-      <div>
-        <span className="text-purple-400">const</span>{" "}
-        <span className="text-blue-400">developer</span>{" "}
-        <span className="text-white">=</span>{" "}
-        <span className="text-yellow-400">{"{"}</span>
-      </div>
-
-      <div className="ml-6">
-        <span className="text-cyan-400">name</span>
-        <span className="text-white">:</span>{" "}
-        <span className="text-green-400">"Junaid"</span>,
-      </div>
-
-      <div className="ml-6">
-        <span className="text-cyan-400">role</span>
-        <span className="text-white">:</span>{" "}
-        <span className="text-green-400">
-          "Frontend Developer"
-        </span>,
-      </div>
-
-      <div className="ml-6">
-        <span className="text-cyan-400">location</span>
-        <span className="text-white">:</span>{" "}
-        <span className="text-green-400">
-          "Pakistan"
-        </span>,
-      </div>
-
-      <div className="ml-6">
-        <span className="text-cyan-400">available</span>
-        <span className="text-white">:</span>{" "}
-        <span className="text-orange-400">true</span>,
-      </div>
-
-      <div className="ml-6">
-        <span className="text-cyan-400">stack</span>
-        <span className="text-white">:</span>{" "}
-        <span className="text-yellow-400">[</span>
-      </div>
-
-      <div className="ml-12 text-green-400">
-        "React", "TypeScript", "Laravel", "Tailwind CSS"
-      </div>
-
-      <div className="ml-6 text-yellow-400">]</div>
-
-      <div className="text-yellow-400">{"}"}</div>
-
-    </div>
-  </div>
-</div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, x: 30 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, type: "spring", stiffness: 90, damping: 14 }}
+            className="lg:col-span-6 relative mt-10 lg:mt-0"
+          >
+            <ProfileCard />
+          </motion.div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

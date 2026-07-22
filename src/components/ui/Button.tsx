@@ -1,59 +1,42 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
+import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../../lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
-type ButtonSize = "sm" | "md" | "lg";
+type Variant = "primary" | "secondary" | "ghost";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  loading?: boolean;
+  variant?: Variant;
 }
 
-const variantClasses = {
+const variants: Record<Variant, string> = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-500/20",
+    "bg-[#00FF88] text-[#0A0F16] hover:bg-[#00e67a] border border-[#00FF88] shadow-[0_0_30px_rgba(0,255,136,0.18)]",
 
   secondary:
-    "bg-cyan-500 text-black hover:bg-cyan-400",
-
-  outline:
-    "border border-zinc-700 bg-transparent hover:bg-zinc-900 text-white",
+    "bg-transparent border border-[#2A3442] text-white hover:border-[#00FF88] hover:text-[#00FF88]",
 
   ghost:
-    "bg-transparent hover:bg-zinc-900 text-white",
+    "bg-transparent text-[#94A3B8] hover:text-white",
 };
 
-const sizeClasses = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-6 text-base",
-  lg: "h-14 px-8 text-lg",
-};
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = "primary", children, ...props }, ref) => {
+    return (
+      <button
+        ref={ref}
+        className={cn(
+          "inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#00FF88] disabled:cursor-not-allowed disabled:opacity-50",
+          variants[variant],
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </button>
+    );
+  }
+);
 
-export default function Button({
-  children,
-  variant = "primary",
-  size = "md",
-  loading = false,
-  className,
-  disabled,
-  ...props
-}: ButtonProps) {
-  return (
-    <button
-      className={cn(
-        "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-300",
-        "focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-zinc-950",
-        "disabled:cursor-not-allowed disabled:opacity-60",
-        variantClasses[variant],
-        sizeClasses[size],
-        className
-      )}
-      disabled={disabled || loading}
-      {...props}
-    >
-      {loading ? "Loading..." : children}
-    </button>
-  );
-}
+Button.displayName = "Button";
+
+export default Button;

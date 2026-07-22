@@ -1,18 +1,16 @@
 export const theme = {
   colors: {
-    background: "#09090B",
-    surface: "#111827",
-    surfaceLight: "#1F2937",
-
-    primary: "#4F46E5",
-    primaryHover: "#4338CA",
-
-    secondary: "#06B6D4",
-
-    text: "#F8FAFC",
-    textMuted: "#94A3B8",
-
-    border: "#27272A",
-    success: "#22C55E",
+    background: "#f7fdf9", // cream
+    surface: "#ffffff", // white surface card
+    surfaceLight: "#f0fdf4", // brand-50
+    primary: "#71dd40", // brand-500
+    primaryHover: "#39ad31", // brand-600
+    secondary: "#a3e635", // lime2
+    text: "#071020", // ink
+    textMuted: "#64748b", // slate-500
+    border: "#e2e8f0", // slate-200
+    success: "#39ad31",
+    ink: "#071020",
+    cream: "#f7fdf9",
   },
 };

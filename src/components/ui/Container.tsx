@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "../../lib/utils";
 
 interface ContainerProps {
   children: ReactNode;
@@ -7,11 +8,14 @@ interface ContainerProps {
 
 export default function Container({
   children,
-  className = "",
+  className,
 }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}
+      className={cn(
+        "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[120px]",
+        className
+      )}
     >
       {children}
     </div>

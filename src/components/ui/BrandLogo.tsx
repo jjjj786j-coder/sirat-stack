@@ -2,9 +2,11 @@ import shieldLogo from "../../sirat-stack-logo-crop-shield-transparent.png";
 
 type BrandLogoProps = {
   className?: string;
+  tone?: "light" | "dark";
 };
 
-export default function BrandLogo({ className = "" }: BrandLogoProps) {
+export default function BrandLogo({ className = "", tone = "dark" }: BrandLogoProps) {
+  const isLight = tone === "light";
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <img
@@ -14,8 +16,8 @@ export default function BrandLogo({ className = "" }: BrandLogoProps) {
         loading="eager"
       />
       <span className="inline-flex items-end gap-1 text-base leading-none">
-        <span className="font-black italic text-slate-950">Sirat</span>
-        <span className="font-black italic text-emerald-900">Stack</span>
+        <span className={`font-black italic ${isLight ? "text-white" : "text-slate-950"}`}>Sirat</span>
+        <span className={`font-black italic ${isLight ? "text-emerald-400" : "text-emerald-900"}`}>Stack</span>
       </span>
     </span>
   );

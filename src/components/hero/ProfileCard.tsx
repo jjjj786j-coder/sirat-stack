@@ -78,7 +78,7 @@ function ProfileFace({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />
             </span>
-            {time || "12:00 PM"}
+            {time || "12:00 AM"}
           </span>
         </div>
 
@@ -284,19 +284,19 @@ export default function ProfileCard() {
   };
 
   return (
-    <div className="relative mx-auto flex h-[480px] w-[480px] select-none items-center justify-center sm:h-[520px] sm:w-[520px]">
-      <div className="pointer-events-none absolute h-[548px] w-[548px] animate-pulse rounded-full bg-brand-400/25 blur-[80px] sm:h-[598px] sm:w-[598px]" />
-      <div className="pointer-events-none absolute h-[456px] w-[456px] animate-pulse rounded-full bg-emerald-400/20 blur-[60px] sm:h-[494px] sm:w-[494px]" />
+    <div className="relative mx-auto flex h-[280px] w-[280px] select-none items-center justify-center sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]">
+      <div className="pointer-events-none absolute h-[340px] w-[340px] animate-pulse rounded-full bg-brand-400/25 blur-[80px] sm:h-[480px] sm:w-[480px] md:h-[548px] md:w-[548px] lg:h-[598px] lg:w-[598px]" />
+      <div className="pointer-events-none absolute h-[280px] w-[280px] animate-pulse rounded-full bg-emerald-400/20 blur-[60px] sm:h-[380px] sm:w-[380px] md:h-[456px] md:w-[456px] lg:h-[494px] lg:w-[494px]" />
       <div className="pointer-events-none absolute flex items-center justify-center">
-        <div className="absolute h-[480px] w-[480px] animate-[spin_55s_linear_infinite] rounded-full border border-dashed border-slate-200 sm:h-[520px] sm:w-[520px]" />
-        <div className="absolute h-[460px] w-[460px] animate-[spin_30s_linear_infinite_reverse] rounded-full border-[1.5px] border-dashed border-brand-500/70 shadow-[0_0_30px_rgba(113,221,64,0.45)] sm:h-[498px] sm:w-[498px]" />
+        <div className="absolute h-[280px] w-[280px] animate-[spin_55s_linear_infinite] rounded-full border border-dashed border-slate-200 sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]" />
+        <div className="absolute h-[265px] w-[265px] animate-[spin_30s_linear_infinite_reverse] rounded-full border-[1.5px] border-dashed border-brand-500/70 shadow-[0_0_30px_rgba(113,221,64,0.45)] sm:h-[380px] sm:w-[380px] md:h-[460px] md:w-[460px] lg:h-[498px] lg:w-[498px]" />
       </div>
-      <div className="pointer-events-none absolute h-[452px] w-[452px] animate-pulse rounded-full bg-gradient-to-br from-brand-400/60 via-emerald-400/40 to-brand-500/50 opacity-90 blur-2xl sm:h-[490px] sm:w-[490px]" />
+      <div className="pointer-events-none absolute h-[275px] w-[275px] animate-pulse rounded-full bg-gradient-to-br from-brand-400/60 via-emerald-400/40 to-brand-500/50 opacity-90 blur-2xl sm:h-[375px] sm:w-[375px] md:h-[452px] md:w-[452px] lg:h-[490px] lg:w-[490px]" />
 
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 h-[448px] w-[448px] sm:h-[486px] sm:w-[486px]"
+        className="relative z-10 h-[270px] w-[270px] sm:h-[380px] sm:w-[380px] md:h-[448px] md:w-[448px] lg:h-[486px] lg:w-[486px]"
       >
         <div
           role="button"

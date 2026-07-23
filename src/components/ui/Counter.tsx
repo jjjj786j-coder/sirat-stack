@@ -11,12 +11,7 @@ export default function Counter({ value }: { value: string }) {
   const [display, setDisplay] = useState(`0${suffix}`);
 
   useEffect(() => {
-    if (!isInView) return;
-
-    if (numericValue === 0) {
-      setDisplay(`0${suffix}`);
-      return;
-    }
+    if (!isInView || numericValue === 0) return;
 
     const controls = animate(motionValue, numericValue, {
       duration: 1.8,

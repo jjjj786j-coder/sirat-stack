@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
@@ -11,6 +12,10 @@ import Footer from "../components/layout/Footer";
 import StatsStrip from "../components/ui/StatsStrip";
 
 export default function Home() {
+  useEffect(() => {
+    document.title = "Sirat Stack — Secure & Scalable Developer Solutions";
+  }, []);
+
   return (
     <div className="min-h-screen selection:bg-brand-300/30 selection:text-ink">
       <div aria-hidden="true" className="home-bg-fixed">

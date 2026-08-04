@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -77,13 +78,13 @@ export default function Services() {
             title={<>Build less noise. Ship more <span className="mark-lime">signal.</span></>}
             description="From a sharp interface to a secure backend, I help turn complicated product ideas into calm, usable systems."
           />
-          <a
-            href="#contact"
+          <Link
+            to="/contacts"
             className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-extrabold text-white shadow-sm backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-brand-400 hover:bg-white/15 hover:text-brand-300 lg:mb-1"
           >
             Discuss your product
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid gap-5 overflow-visible p-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -147,10 +148,10 @@ export default function Services() {
               <p className="mt-3 max-w-md text-sm font-medium leading-7 text-slate-400">
                 ReplyFrog is a good example of this pattern: it uses AI to draft replies in a person’s voice, but leaves the final post with the person. That balance—less repetitive work, more intentional action—is a strong product principle.
               </p>
-              <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-300 transition-colors hover:text-white">
+              <Link to="/contacts" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-300 transition-colors hover:text-white">
                 Apply this thinking to your product
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
 

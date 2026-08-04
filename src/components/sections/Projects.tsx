@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import Section from "../ui/Section";
 import SectionTitle from "../ui/SectionTitle";
 import { PROJECTS } from "../../data/site";
@@ -104,7 +105,7 @@ export default function Projects() {
           })}
         </div>
 
-        <motion.div layout className="grid grid-cols-2 gap-x-4 gap-y-8 overflow-visible p-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
+        <motion.div layout className="grid grid-cols-1 gap-y-10 overflow-visible p-2 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
               const projectIndex = PROJECTS.findIndex((item) => item.id === project.id) + 1;
@@ -134,7 +135,7 @@ export default function Projects() {
   },
 }}
                   whileHover={{ y: -6 }}
-                  className="rf-project-orbit group mx-auto flex w-full max-w-[13rem] flex-col items-center sm:max-w-[14.5rem]"
+                  className="rf-project-orbit group mx-auto flex w-full max-w-[16rem] flex-col items-center sm:max-w-[14.5rem]"
                 >
                   <div className="rf-project-orbit-shell">
                     <span aria-hidden="true" className="rf-project-orbit-halo" />
@@ -211,13 +212,13 @@ export default function Projects() {
           <p className="text-xs font-semibold text-slate-500">
             Different problems. Same engineering standard.
           </p>
-          <a
-            href="#contact"
+          <Link
+            to="/contacts"
             className="group inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-extrabold text-brand-300 transition-all hover:border-brand-400/50 hover:bg-brand-400/10"
           >
             Start a conversation
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          </Link>
         </div>
       </div>
     </Section>

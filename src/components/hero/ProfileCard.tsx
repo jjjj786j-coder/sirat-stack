@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Mail, Check, Copy, MapPin, Briefcase, ArrowRight, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 import junaidPhoto from "../../assets/images/junaid.webp";
@@ -146,14 +147,14 @@ function ProfileFace({
         <div className="mt-auto flex w-full shrink-0 justify-center gap-3.5 pt-1.5">
           <div className="relative flex-1 group/btn-wrap max-w-[148px] sm:max-w-[162px]">
             <div className="pointer-events-none absolute -inset-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-400 opacity-75 blur-lg transition duration-300 group-hover/btn-wrap:opacity-100 group-hover/btn-wrap:blur-xl" />
-            <a
-              href="#contact"
+            <Link
+              to="/contacts"
               onClick={stopCardFlip}
               className="group/btn relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-brand-300/60 bg-brand-500 py-3 text-[11px] font-extrabold text-slate-950 shadow-[0_4px_20px_rgba(113,221,64,0.55),_0_0_16px_rgba(113,221,64,0.35)] transition-all duration-150 hover:bg-brand-400 hover:shadow-[0_4px_28px_rgba(113,221,64,0.7),_0_0_24px_rgba(113,221,64,0.5)] active:scale-95 sm:py-3.5 sm:text-xs"
             >
               Connect
               <ArrowRight className="h-4 w-4 stroke-[2.5] transition-transform duration-150 group-hover/btn:translate-x-0.5" />
-            </a>
+            </Link>
           </div>
 
           <div className="relative flex-1 group/email-wrap max-w-[148px] sm:max-w-[162px]">
@@ -284,19 +285,19 @@ export default function ProfileCard() {
   };
 
   return (
-    <div className="relative mx-auto flex h-[280px] w-[280px] select-none items-center justify-center sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]">
-      <div className="pointer-events-none absolute h-[340px] w-[340px] animate-pulse rounded-full bg-brand-400/25 blur-[80px] sm:h-[480px] sm:w-[480px] md:h-[548px] md:w-[548px] lg:h-[598px] lg:w-[598px]" />
-      <div className="pointer-events-none absolute h-[280px] w-[280px] animate-pulse rounded-full bg-emerald-400/20 blur-[60px] sm:h-[380px] sm:w-[380px] md:h-[456px] md:w-[456px] lg:h-[494px] lg:w-[494px]" />
+    <div className="relative mx-auto flex h-[340px] w-[340px] max-w-[92vw] max-h-[92vw] select-none items-center justify-center sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]">
+      <div className="pointer-events-none absolute h-[360px] w-[360px] animate-pulse rounded-full bg-brand-400/25 blur-[80px] sm:h-[480px] sm:w-[480px] md:h-[548px] md:w-[548px] lg:h-[598px] lg:w-[598px]" />
+      <div className="pointer-events-none absolute h-[320px] w-[320px] animate-pulse rounded-full bg-emerald-400/20 blur-[60px] sm:h-[380px] sm:w-[380px] md:h-[456px] md:w-[456px] lg:h-[494px] lg:w-[494px]" />
       <div className="pointer-events-none absolute flex items-center justify-center">
-        <div className="absolute h-[280px] w-[280px] animate-[spin_55s_linear_infinite] rounded-full border border-dashed border-slate-200 sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]" />
-        <div className="absolute h-[265px] w-[265px] animate-[spin_30s_linear_infinite_reverse] rounded-full border-[1.5px] border-dashed border-brand-500/70 shadow-[0_0_30px_rgba(113,221,64,0.45)] sm:h-[380px] sm:w-[380px] md:h-[460px] md:w-[460px] lg:h-[498px] lg:w-[498px]" />
+        <div className="absolute h-[335px] w-[335px] animate-[spin_55s_linear_infinite] rounded-full border border-dashed border-slate-200 sm:h-[400px] sm:w-[400px] md:h-[480px] md:w-[480px] lg:h-[520px] lg:w-[520px]" />
+        <div className="absolute h-[320px] w-[320px] animate-[spin_30s_linear_infinite_reverse] rounded-full border-[1.5px] border-dashed border-brand-500/70 shadow-[0_0_30px_rgba(113,221,64,0.45)] sm:h-[380px] sm:w-[380px] md:h-[460px] md:w-[460px] lg:h-[498px] lg:w-[498px]" />
       </div>
-      <div className="pointer-events-none absolute h-[275px] w-[275px] animate-pulse rounded-full bg-gradient-to-br from-brand-400/60 via-emerald-400/40 to-brand-500/50 opacity-90 blur-2xl sm:h-[375px] sm:w-[375px] md:h-[452px] md:w-[452px] lg:h-[490px] lg:w-[490px]" />
+      <div className="pointer-events-none absolute h-[325px] w-[325px] animate-pulse rounded-full bg-gradient-to-br from-brand-400/60 via-emerald-400/40 to-brand-500/50 opacity-90 blur-2xl sm:h-[375px] sm:w-[375px] md:h-[452px] md:w-[452px] lg:h-[490px] lg:w-[490px]" />
 
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 h-[270px] w-[270px] sm:h-[380px] sm:w-[380px] md:h-[448px] md:w-[448px] lg:h-[486px] lg:w-[486px]"
+        className="relative z-10 h-[328px] w-[328px] sm:h-[380px] sm:w-[380px] md:h-[448px] md:w-[448px] lg:h-[486px] lg:w-[486px]"
       >
         <div
           role="button"

@@ -1,4 +1,5 @@
 import Section from "../ui/Section";
+import { Link } from "react-router-dom";
 import SectionTitle from "../ui/SectionTitle";
 import { TIMELINE } from "../../data/site";
 import { ArrowUpRight, Sparkles } from "lucide-react";
@@ -49,13 +50,13 @@ export default function Experience() {
                       Now
                     </span>
                   ) : (
-                    <a
-                      href="#contact"
+                    <Link
+                      to="/contacts"
                       className="rf-career-chip-link"
                       aria-label={`Discuss work similar to ${item.role}`}
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    </Link>
                   )}
                 </div>
 

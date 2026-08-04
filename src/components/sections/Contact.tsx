@@ -53,8 +53,13 @@ export default function Contact() {
     e.preventDefault();
     setErrorMsg("");
 
+    if (!formData.captchaAnswer.trim()) {
+      setErrorMsg("Please answer the quick verification question to submit your brief.");
+      return;
+    }
+
     if (parseInt(formData.captchaAnswer, 10) !== captcha.sum) {
-      setErrorMsg("That answer doesn’t match. A fresh verification question is ready.");
+      setErrorMsg("That verification answer doesn’t match. A fresh question is ready.");
       generateCaptcha();
       return;
     }
@@ -368,9 +373,9 @@ export default function Contact() {
 
                   <motion.button
                     type="submit"
-                    disabled={status === "sending" || !isVerified}
-                    whileHover={isVerified && status !== "sending" ? { y: -1 } : undefined}
-                    whileTap={isVerified && status !== "sending" ? { scale: 0.99 } : undefined}
+                    disabled={status === "sending"}
+                    whileHover={status !== "sending" ? { y: -1 } : undefined}
+                    whileTap={status !== "sending" ? { scale: 0.99 } : undefined}
                     className={`rf-contact-submit ${isVerified ? "is-ready" : ""}`}
                   >
                     {status === "sending" ? (

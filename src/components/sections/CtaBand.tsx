@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -33,19 +34,19 @@ export default function CtaBand() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contacts"
             className="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-ink font-extrabold px-7 py-3.5 rounded-full shadow-lg shadow-brand-500/25 transition-colors w-full sm:w-auto"
           >
             Get in Touch
             <ArrowRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#projects"
+          </Link>
+          <Link
+            to="/projects"
             className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold px-6 py-3.5 rounded-full transition-colors w-full sm:w-auto"
           >
             View Projects
-          </a>
+          </Link>
         </motion.div>
         <p className="mt-6 text-xs font-semibold text-slate-500">
           Free consultation · No commitment · Remote worldwide

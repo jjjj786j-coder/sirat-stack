@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ShieldCheck,
@@ -179,13 +180,13 @@ export default function About() {
 
             {/* Quick Action Bar */}
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
+              <Link
+                to="/contacts"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-extrabold px-6 py-3.5 text-xs uppercase tracking-wider shadow-md shadow-brand-500/20 transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(113,221,64,0.6)] active:scale-95"
               >
                 Let's Build Together
                 <ArrowRight size={15} />
-              </a>
+              </Link>
 
               <button
                 type="button"
@@ -253,7 +254,7 @@ export default function About() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition-all duration-200 ${
+                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-[11px] font-extrabold sm:px-3 sm:text-xs transition-all duration-200 ${
                         isActive
                           ? "bg-white text-ink shadow-[0_0_25px_6px_rgba(113,221,64,0.6)] border-2 border-brand-400"
                           : "text-slate-500 hover:text-brand-800 hover:bg-brand-50/50 hover:shadow-[0_0_15px_4px_rgba(113,221,64,0.3)]"
@@ -341,12 +342,12 @@ export default function About() {
                   <Sparkles className="h-4 w-4 text-brand-600 animate-pulse" />
                   <span>Ready to architect your next high-security web app?</span>
                 </div>
-                <a
-                  href="#contact"
+                <Link
+                  to="/contacts"
                   className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-brand-700 hover:text-brand-900 underline underline-offset-4"
                 >
                   Contact Now
-                </a>
+                </Link>
               </div>
             </div>
           </motion.div>
